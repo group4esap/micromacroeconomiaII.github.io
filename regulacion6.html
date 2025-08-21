@@ -1,0 +1,115 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emcorinto - Regulación</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f4f4; font-family: Arial, sans-serif; }
+    .map-card {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      color: #1E3A8A;
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 20px; text-align: center; }
+    h2 { font-size: 2rem; margin: 30px 0 20px; }
+    .table thead {
+      background-color: #1E3A8A;
+      color: white;
+      text-align: center;
+    }
+    .table td, .table th { vertical-align: middle; }
+    .btn-siguiente, .btn-atras { min-width: 130px; }
+    .conclusion { background: #f8f9fa; border-left: 6px solid #1E3A8A; }
+    @media (max-width: 576px) {
+      .map-card { padding: 20px; }
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+      p, ul { font-size: 1rem; }
+      .btn-siguiente, .btn-atras {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container-fluid">
+      <a class="btn btn-outline-primary me-3" href="index.html">&larr; Regresar</a>
+      <a class="navbar-brand fw-bold" href="index.html">II Semestre APT - ESAP</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Estudiantes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Reportes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="map-card">
+    <div class="row align-items-center mb-3 text-center">
+      <!-- Botón atrás -->
+      <div class="col-auto text-start">
+        <a href="regulacion5.html" class="btn btn-outline-secondary btn-sm btn-atras">&larr; Atrás</a>
+      </div>
+
+      <!-- Título centrado -->
+      <div class="col">
+        <h1 class="m-0"></h1>
+      </div>
+
+      <!-- Botón siguiente -->
+      <div class="col-auto text-end">
+        
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <h2>Marco legal para aplicar el IPC en la actualización de tarifas</h2>
+    <p>
+      En particular, la <strong>Resolución CRA 825 de 2017</strong>, que aplica a prestadores como 
+      <strong>EMCORINTO</strong> (hasta 5.000 suscriptores), establece lo siguiente:
+    </p>
+    <ul>
+      <li>Las tarifas deben ser revisadas y actualizadas periódicamente.</li>
+      <li>Se permite el ajuste por <strong>IPC</strong> para actualizar el valor monetario de ciertos costos base calculados en el año base (en este caso, 2016).</li>
+      <li>Las proyecciones de inversión y costos operativos futuros deben hacerse en valores constantes de ese año, pero luego pueden indexarse con el IPC para llevarlos a valores actuales.</li>
+    </ul>
+
+    <!-- Conclusión -->
+    <section class="conclusion mt-1 p-4 rounded shadow-sm">
+      <h2 class="mb-3"><i class="bi bi-check2-circle me-2"></i>Conclusión</h2>
+      <p>Este enfoque tarifario busca que las tarifas:</p>
+      <ul class="list-unstyled ms-3">
+        <li><i class="bi bi-dot"></i> Reflejen costos reales y eficientes.</li>
+        <li><i class="bi bi-dot"></i> Sean sostenibles a largo plazo.</li>
+        <li><i class="bi bi-dot"></i> Promuevan inversiones en infraestructura.</li>
+        <li><i class="bi bi-dot"></i> Aseguren un equilibrio entre sostenibilidad financiera y equidad social.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

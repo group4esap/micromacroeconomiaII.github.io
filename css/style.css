@@ -1,0 +1,135 @@
+/* ---- Estilos generales ---- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;line-height:1.6;background:#f5f6fa;color:#2f3640}
+a{color:inherit;text-decoration:none}
+
+/* ---- Header ---- */
+header{
+  background:#273c75;
+  color:#fff;
+  padding:14px 20px;
+  position:sticky;top:0;z-index:1000;
+  display:flex;align-items:center;
+}
+header .logo{flex:1 1 auto;}
+header .logo h1{font-size:1.25rem;line-height:1.15;margin:0}
+
+/* Menú (desktop) */
+nav{margin-left:auto}
+nav ul{
+  list-style:none;display:flex;align-items:center;gap:22px;
+}
+nav ul li{font-weight:600}
+nav ul li a{padding:6px 4px}
+nav ul li a:hover{text-decoration:underline}
+
+/* Botón hamburguesa */
+.menu-toggle{
+  background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;
+  display:none; /* oculto en escritorio */
+}
+
+/* ---- Hero principal ---- */
+.hero{
+  background:url('https://picsum.photos/1200/400') no-repeat center/cover;
+  height:300px;display:flex;justify-content:center;align-items:center;color:#fff;text-align:center
+}
+.hero h2{font-size:2.5rem;text-shadow:2px 2px 4px rgba(0,0,0,.7)}
+
+/* ---- Sección informativa ---- */
+.info{max-width:1000px;margin:40px auto;padding:0 20px;text-align:center}
+.info h3{font-size:2rem;margin-bottom:15px;color:#192a56}
+.info p{font-size:1.1rem;color:#555}
+
+/* ---- Tarjetas ---- */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;max-width:1000px;margin:40px auto;padding:0 20px
+}
+.card{background:#fff;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,.1);padding:20px;transition:transform .3s}
+.card:hover{transform:translateY(-5px)}
+.card h4{color:#273c75;margin-bottom:10px}
+
+/* ---- Botón ir arriba ---- */
+#btnTop{
+  position:fixed;bottom:20px;right:20px;background:#273c75;color:#fff;border:none;
+  padding:10px 15px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:none;transition:.3s
+}
+#btnTop:hover{background:#40739e}
+
+/* ---- Footer ---- */
+footer{background:#192a56;color:#fff;text-align:center;padding:20px;margin-top:40px}
+
+/* ---- Slider ---- */
+.slider{position:relative;width:100%;height:400px;overflow:hidden}
+.slider .slides{display:flex;width:100%;height:100%;transition:transform .6s ease-in-out}
+.slider .slide{min-width:100%;height:100%}
+.slider img{width:100%;height:100%;object-fit:cover}
+.slider .prev,.slider .next{
+  position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);
+  color:#fff;border:none;font-size:2rem;padding:8px 12px;cursor:pointer;border-radius:50%;transition:.3s
+}
+.slider .prev:hover,.slider .next:hover{background:rgba(0,0,0,.8)}
+.slider .prev{left:10px}.slider .next{right:10px}
+.dots{position:absolute;bottom:15px;width:100%;text-align:center}
+.dots span{display:inline-block;width:12px;height:12px;margin:0 5px;background:rgba(255,255,255,.6);border-radius:50%;cursor:pointer;transition:background .3s}
+.dots span.active{background:#fff}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  header {
+    justify-content: space-between;
+    gap: 0; /* elimina el espacio que rompe la alineación */
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: 0; /* resetea porque ya lo empujaba */
+  }
+
+  nav {
+    width: 100%;
+  }
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: #273c75;
+    width: 100%;
+    text-align: center;
+  }
+  nav ul li {
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  nav.show ul {
+    display: flex;
+  }
+}
+
+
+/* En pantallas grandes ocultamos el botón hamburguesa */
+@media (min-width:769px){
+  .menu-toggle{display:none}
+  nav ul{display:flex !important}
+}
+
+
+.btn-container {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.btn-link {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #004080;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn-link:hover {
+  background-color: #0066cc;
+}

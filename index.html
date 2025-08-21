@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudiantes II semestre Administración Pública Territorial</title>
+  <!-- style css -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <div class="logo">
+      <h1>II Semestre APT - ESAP</h1>
+    </div>
+
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero principal (slider con puntos) -->
+  <section class="slider" id="inicio">
+    <div class="slides">
+      <div class="slide active">
+        <img src="images/slider/img1.jpg" alt="Imagen 1">
+      </div>
+      <div class="slide">
+        <img src="images/slider/img2.jpg" alt="Imagen 2">
+      </div>
+      <div class="slide">
+        <img src="images/slider/img3.jpg" alt="Imagen 3">
+      </div>
+    </div>
+    
+    <!-- Botones de navegación -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <!-- Puntos de navegación -->
+    <div class="dots"></div>
+  </section>
+
+  <div class="card">
+    <h4>Taller de Micro y Macroeconómia</h4>
+    <p>
+      Accede a la página donde encontrarás la presentación del taller 
+      Estudiar una Empresa con caracteristicas de Monopolio.
+    </p>
+    <a href="emcorinto.html" class="btn-link">Ver más</a>
+  </div>
+
+  <!-- Sección informativa -->
+  <section class="info" id="info">
+    <h3>¿Quiénes somos?</h3>
+    <p>
+      Somos estudiantes de II Semestre de Administración Pública Territorial 
+      de la <strong>ESAP - Escuela Superior de Administración Pública Territorial</strong>. 
+      Este espacio académico tiene como propósito compartir información clara, 
+      útil y confiable, con un diseño moderno y accesible para toda la comunidad.
+    </p>
+  </section>
+
+  <!-- Tarjetas -->
+  <section class="cards">
+    <div class="card">
+      <h4>Misión</h4>
+      <p>
+        Fortalecer nuestra formación profesional mediante la difusión de contenido 
+        académico e informativo que aporte al desarrollo del conocimiento y de la comunidad.
+      </p>
+    </div>
+    <div class="card">
+      <h4>Visión</h4>
+      <p>
+        Consolidarnos como un grupo estudiantil referente en el uso de herramientas digitales 
+        para la gestión y socialización del conocimiento público y territorial.
+      </p>
+    </div>
+    <div class="card">
+      <h4>Valores</h4>
+      <p>
+        Compromiso, responsabilidad, innovación, transparencia y servicio a la comunidad.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto">
+    <p>&copy; 2025 Estudiantes II Semestre Administración Pública Territorial | Contacto: german.bahamon@esap.edu.co</p>
+  </footer>
+
+  <!-- Botón ir arriba -->
+  <button id="btnTop">↑</button>
+
+<script>
+// ---- Mostrar/ocultar botón ir arriba ----
+const btnTop = document.getElementById('btnTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 200) {
+    btnTop.style.display = 'block';
+  } else {
+    btnTop.style.display = 'none';
+  }
+});
+
+btnTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ---- JS Slider ----
+const slides = document.querySelector('.slides');
+const slideItems = document.querySelectorAll('.slide');
+const slideCount = slideItems.length;
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+const dotsContainer = document.querySelector('.dots');
+let index = 0;
+let autoSlide;
+
+// Crear puntos
+slideItems.forEach((_, i) => {
+  const dot = document.createElement('span');
+  if (i === 0) dot.classList.add('active');
+  dotsContainer.appendChild(dot);
+});
+const dots = document.querySelectorAll('.dots span');
+
+function showSlide(i) {
+  if (i >= slideCount) index = 0;
+  else if (i < 0) index = slideCount - 1;
+  else index = i;
+
+  slides.style.transform = `translateX(${-index * 100}%)`;
+
+  dots.forEach(dot => dot.classList.remove('active'));
+  dots[index].classList.add('active');
+}
+
+// Botones
+nextBtn.addEventListener('click', () => {
+  showSlide(index + 1);
+  resetAutoSlide();
+});
+prevBtn.addEventListener('click', () => {
+  showSlide(index - 1);
+  resetAutoSlide();
+});
+
+// Click en puntos
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    showSlide(i);
+    resetAutoSlide();
+  });
+});
+
+// Auto cada 6s
+function startAutoSlide() {
+  autoSlide = setInterval(() => {
+    showSlide(index + 1);
+  }, 6000);
+}
+function resetAutoSlide() {
+  clearInterval(autoSlide);
+  startAutoSlide();
+}
+startAutoSlide();
+</script>
+
+</body>
+</html>
